@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ps4-Berlin GoldHen</title>
+    <style>
+        body { background-color: #33001a; color: white; text-align: center; font-family: sans-serif; }
+        .box { background-color: #660033; padding: 30px; border-radius: 15px; margin: 50px auto; width: 80%; cursor: pointer; }
+        .footer-link { color: #ffcc00; text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>ps4-Berlin GoldHen</h1>
+    
+    <div class="box" id="jailbreak-trigger" onclick="run_psfree()">
+        <h2 id="status">أهلاً بك في منصة Berlin، جاري تحميل الجلبريك...</h2>
+        <p>إذا لم يبدأ التحميل، اضغط هنا للتفعيل اليدوي</p>
+    </div>
+
+    <div class="footer-container">
+        <a href="https://t.me/W00LP" target="_blank" class="footer-link"><span>📢 تليجرام</span></a>
+        <a href="https://berlingold.netlify.app/" target="_blank" class="footer-link"><span>👑 Berlin</span></a>
+    </div>
+
+    <script src="int64.js"></script>
+    <script src="psfree.js"></script>
+    <script src="jb.js"></script>
+
+    <script>
+        // دالة التفعيل المركزية
+        function run_psfree() {
+            document.getElementById('status').innerText = "جاري حقن البيلود... يرجى الانتظار";
+            
+            // محاولة تشغيل الدالة إذا كانت موجودة
+            if (typeof run_psfree === "function" || typeof start_payload === "function") {
+                try {
+                    // لمحاولة تشغيل الدالة المتاحة في ملفاتك
+                    if (typeof run_psfree !== "undefined") run_psfree();
+                    else start_payload();
+                } catch(e) {
+                    document.getElementById('status').innerText = "خطأ في الحقن، جرب إعادة تحميل الصفحة.";
+                }
+            } else {
+                document.getElementById('status').innerText = "خطأ: لم يتم العثور على محرك الجلبريك.";
+            }
+        }
+
+        // محاولة التفعيل التلقائي بعد 3 ثوانٍ
+        window.onload = function() {
+            setTimeout(function() {
+                run_psfree();
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
